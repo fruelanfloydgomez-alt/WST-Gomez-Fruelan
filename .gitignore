@@ -1,0 +1,25 @@
+﻿# Environment and sensitive files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies
+/vendor/
+node_modules/
+
+# Laravel generated files
+/public/storage
+/storage/*.key
+
+# Logs
+*.log
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+Thumbs.db
+.DS_Store
