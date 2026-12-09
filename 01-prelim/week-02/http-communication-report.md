@@ -10,14 +10,14 @@
 
 | Information | Observation |
 |---|---|
-| Request URL | https://jsonplaceholder.typicode.com/todos/1 |
+| Request URL | https://jsonplaceholder.typicode.com/todos/1?utm_source=chatgpt.com |
 | Request Method | GET |
 | HTTP Status Code | 200 OK |
 | Protocol | HTTPS |
-| Content-Type | application/json (verify in screenshot) |
+| Content-Type | application/json; charset=utf-8 |
 | Request Duration | 527.65 ms |
-| Response Header | Cache-Control: max-age=43200 |
-| Request Headers | Verify from captured screenshot |
+| Response Header | Cache-Control: max-age=43200; Server: cloudflare; Access-Control-Allow-Credentials: true |
+| Request Headers | Accept-Encoding: gzip, deflate, br, zstd; Accept-Language: en-US,en;q=0.9; Cache-Control: no-cache; Pragma: no-cache; User-Agent: Google Chrome 158 on Windows |
 
 ### Response Body
 
@@ -44,13 +44,13 @@
 
 | No. | HTTP Method | API Endpoint | Purpose | Expected Status | Actual Status | Response Description |
 |---|---|---|---|---|---|---|
-| 1 | GET | /todos | Retrieve all tasks | 200 OK | VERIFY | Expected JSON array of tasks |
-| 2 | GET | /todos/1 | Retrieve a single task | 200 OK | VERIFY | Expected single JSON task object |
+| 1 | GET | /todos | Retrieve all tasks | 200 OK | 200 OK | JSON response received (PowerShell retest) |
+| 2 | GET | /todos/1 | Retrieve a single task | 200 OK | 200 OK | JSON response received (PowerShell retest) |
 | 3 | POST | /todos | Create a new task | 201 Created | 201 Created | Returned task ID 201 |
-| 4 | PUT | /todos/1 | Replace task details | 200 OK | VERIFY | Expected updated task object |
-| 5 | PATCH | /todos/1 | Update task status | 200 OK | VERIFY | Expected updated completion status |
-| 6 | DELETE | /todos/1 | Delete a task | 200 OK | VERIFY | Expected empty JSON object |
-| 7 | GET | /todos/99999 | Retrieve nonexistent task | 404 Not Found | VERIFY | Expected resource not found response |
+| 4 | PUT | /todos/1 | Replace task details | 200 OK | 200 OK | JSON response received (PowerShell retest) |
+| 5 | PATCH | /todos/1 | Update task status | 200 OK | 200 OK | JSON response received (PowerShell retest) |
+| 6 | DELETE | /todos/1 | Delete a task | 200 OK | 200 OK | JSON response received (PowerShell retest) |
+| 7 | GET | /todos/99999 | Retrieve nonexistent task | 404 Not Found | 404 Not Found | HTTP error response received (PowerShell retest) |
 
 ## 3. HTTP Communication Questions
 
@@ -104,3 +104,5 @@ This activity demonstrates how clients and servers communicate using HTTP reques
 ## Reference
 
 Web Systems and Technologies - Week 02 Learning Module.
+
+
